@@ -62,3 +62,36 @@ class Solution{
             return dp[n][1];
         }
 };
+
+/* --------------------------- OPTIMISATION -------------------------------*/
+class Solution {
+    public:
+        bool winnerSquareGame(int n) {
+           vector<bool> dp(n + 1, false);
+            for (int i = 1; i <= n; i++) {
+                for (int j = 1; j * j <= i; j++) {
+                    if (!dp[i - j * j]) {
+                        dp[i] = true;
+                        break;
+                    }
+                }
+            }
+            return dp[n];
+        }
+    };
+
+    /* ------------------------------------ JAVA CODE ----------------------------------------*/
+    class Solution {
+        public boolean winnerSquareGame(int n) {
+            boolean[] dp = new boolean[n + 1];
+            for (int i = 1; i <= n; i++) {
+                for (int j = 1; j * j <= i; j++) {
+                    if (!dp[i - j * j]) {
+                        dp[i] = true;
+                        break;
+                    }
+                }
+            }
+            return dp[n];
+        }
+    }
